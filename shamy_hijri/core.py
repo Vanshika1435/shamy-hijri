@@ -165,7 +165,14 @@ class HijriDate:
         return NotImplemented
 
     def format(self, lang: str = "en", arabic_digits: bool = False) -> str:
-        """Format in English ('en') or Arabic ('ar'); raise ValueError otherwise."""
+        """Format in English ('en') or Arabic ('ar'); raise ValueError otherwise.
+
+        Raises TypeError if arabic_digits is not a bool (True or False).
+        """
+        if not isinstance(arabic_digits, bool):
+            raise TypeError(
+                f"format() arabic_digits must be a bool, got {type(arabic_digits).__name__}"
+            )
         if lang == "ar":
             s = f"{self.day} {self.month_name_ar} {self.year} هـ"
         elif lang == "en":
